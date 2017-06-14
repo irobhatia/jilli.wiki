@@ -138,3 +138,8 @@ Jilli uses amazon SES service to get emails. Emails are received with following 
 * User send a email to their email address.
 * Amazon SES gets the email and writes it to S3. (To achive this, two things needs to happen. First a domain needs to register SES as its email backend. Second, SES needs to have a rule configuration for that domain. For instance I used a ruleset that listens for .talkybee.com and talkybee.com as recipient (First one has an extra dot at the begining.) At this point we should have Emails on S3.
 * A celery worker needs to run jilli.emails.tasks.fetch_emails function. That function downloads the email parses it and saves the email to Message data model.
+
+## Calendar flow
+
+* In order to get user’s emails, user needs to create an integration which can be done from link in the profile.
+* After integration is complete, a celery worker needs to run jilli.backends.tasks.update_sources function. This function will download all calendar event for next month.
